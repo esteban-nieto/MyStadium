@@ -12,7 +12,7 @@ public class UsuarioData {
     private String id;
     @Column(unique = true, nullable = false)
     private String correo;
-    @Column(nullable = false)
+    @Column(name = "contrasena", nullable = false)
     private String contraseña;
     private String rol;
 }
