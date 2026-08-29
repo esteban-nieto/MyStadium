@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: mystadium_auth
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 240800
+      POSTGRES_PASSWORD: daniela03
     ports:
       - "5433:5432"
     volumes:
@@ -22,7 +22,7 @@ services:
     environment:
       POSTGRES_DB: mystadium_catalogo
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 240800
+      POSTGRES_PASSWORD: daniela03
     ports:
       - "5434:5432"
     volumes:
@@ -38,7 +38,7 @@ services:
     environment:
       POSTGRES_DB: mystadium_mapa
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 240800
+      POSTGRES_PASSWORD: daniela03
     ports:
       - "5435:5432"
     volumes:
@@ -57,7 +57,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://auth-db:5432/mystadium_auth
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 240800
+      SPRING_DATASOURCE_PASSWORD: daniela03
     depends_on:
       auth-db:
         condition: service_healthy
@@ -70,7 +70,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://catalogo-db:5432/mystadium_catalogo
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 240800
+      SPRING_DATASOURCE_PASSWORD: daniela03
       APP_IMAGES_PATH: /app/imagenes
     volumes:
       - ./Frontend/imagenes:/app/imagenes
@@ -86,7 +86,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://mapa-db:5432/mystadium_mapa
       SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: 240800
+      SPRING_DATASOURCE_PASSWORD: daniela03
     depends_on:
       mapa-db:
         condition: service_healthy

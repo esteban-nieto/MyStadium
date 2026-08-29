@@ -1,21 +1,19 @@
 package com.MyStadium.Auth;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.SpringBootConfiguration;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import java.lang.reflect.Method;
-import static org.junit.jupiter.api.Assertions.*;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.TestPropertySource;
 
+@SpringBootTest
+@TestPropertySource(properties = {
+    "spring.datasource.url=jdbc:h2:mem:testdb",
+    "spring.datasource.driver-class-name=org.h2.Driver",
+    "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
+    "spring.jpa.hibernate.ddl-auto=create-drop"
+})
 class AuthApplicationTest {
 
     @Test
-    void classHasSpringBootApplication() {
-        assertNotNull(AuthApplication.class.getAnnotation(SpringBootApplication.class));
-    }
-
-    @Test
-    void mainMethodExists() throws Exception {
-        Method main = AuthApplication.class.getMethod("main", String[].class);
-        assertNotNull(main);
+    void contextLoads() {
     }
 }
