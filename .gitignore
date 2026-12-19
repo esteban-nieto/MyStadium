@@ -10,3 +10,9 @@ build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Compilados de Eclipse/VS Code
+bin/
+
+# Variables de entorno
+.env
