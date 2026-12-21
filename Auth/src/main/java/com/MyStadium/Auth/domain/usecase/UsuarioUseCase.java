@@ -7,6 +7,8 @@ import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class UsuarioUseCase {
+    // Se compara contra este hash cuando el correo no existe, así el tiempo de respuesta no lo delata
+    private static final String HASH_SENUELO = "$2a$10$yRotOK.lT7UV9fwl/GX8VuP1.IDJBIzQqUD1hq1ak0Wqj5q6eQbca";
     private final UsuarioGateway usuarioGateway;
     private final EncriptadorGateway encriptadorGateway;
 
@@ -32,8 +34,9 @@ public class UsuarioUseCase {
         if (correo == null || contraseña == null) throw new RuntimeException("Email y contraseña son obligatorios");
         if (!correo.contains("@")) throw new RuntimeException("Correo inválido");
         Usuario usuario = usuarioGateway.buscarPorCorreo(correo);
-        if (usuario == null || usuario.getId() == null) throw new RuntimeException("Usuario no encontrado");
-        if (!encriptadorGateway.coinciden(contraseña, usuario.getContraseña())) throw new RuntimeException("Contraseña incorrecta");
+        boolean existe = usuario != null && usuario.getId() != null;
+        boolean coinciden = encriptadorGateway.coinciden(contraseña, existe ? usuario.getContraseña() : HASH_SENUELO);
+        if (!existe || !coinciden) throw new RuntimeException("Correo o contraseña incorrectos");
         return "Login exitoso";
     }
 }

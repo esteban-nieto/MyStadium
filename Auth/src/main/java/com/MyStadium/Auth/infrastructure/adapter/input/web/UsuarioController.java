@@ -22,7 +22,7 @@ public class UsuarioController {
                     .contraseña(body.get("contraseña"))
                     .rol(body.getOrDefault("rol", "USER"))
                     .build();
-            return ResponseEntity.ok(usuarioUseCase.guardarUsuario(usuario));
+            return ResponseEntity.ok(UsuarioRespuesta.desde(usuarioUseCase.guardarUsuario(usuario)));
         }
         catch (DataIntegrityViolationException e) { return ResponseEntity.badRequest().body("El usuario ya existe"); }
         catch (Exception e) { return ResponseEntity.badRequest().body(e.getMessage()); }

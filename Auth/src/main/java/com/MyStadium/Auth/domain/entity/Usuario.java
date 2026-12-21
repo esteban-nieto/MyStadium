@@ -6,6 +6,7 @@ import lombok.*;
 public class Usuario {
     private String id;
     private String correo;
+    @ToString.Exclude
     private String contraseña;
     private String rol;
 }

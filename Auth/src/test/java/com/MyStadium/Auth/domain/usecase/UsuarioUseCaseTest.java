@@ -12,6 +12,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -107,5 +108,15 @@ public class UsuarioUseCaseTest {
         usuario.setId(null);
         when(usuarioGateway.buscarPorCorreo("test@test.com")).thenReturn(usuario);
         assertThrows(RuntimeException.class, () -> usuarioUseCase.iniciarSesion("test@test.com", "1234"));
+    }
+
+    @Test void iniciarSesion_MismoMensajeYComparaHashCuandoNoExiste() {
+        when(usuarioGateway.buscarPorCorreo("nadie@test.com")).thenReturn(null);
+        RuntimeException noExiste = assertThrows(RuntimeException.class, () -> usuarioUseCase.iniciarSesion("nadie@test.com", "1234"));
+        verify(encriptadorGateway).coinciden(eq("1234"), anyString());
+
+        when(usuarioGateway.buscarPorCorreo("test@test.com")).thenReturn(usuario);
+        RuntimeException claveMala = assertThrows(RuntimeException.class, () -> usuarioUseCase.iniciarSesion("test@test.com", "wrong"));
+        assertEquals(noExiste.getMessage(), claveMala.getMessage());
     }
 }

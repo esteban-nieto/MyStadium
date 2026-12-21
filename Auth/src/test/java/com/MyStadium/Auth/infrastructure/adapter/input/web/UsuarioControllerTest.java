@@ -21,13 +21,14 @@ class UsuarioControllerTest {
 
     @Test
     void registrar_Exito() throws Exception {
-        Usuario usuario = Usuario.builder().id("1").correo("test@test.com").build();
+        Usuario usuario = Usuario.builder().id("1").correo("test@test.com").contraseña("$2a$10$hash").rol("USER").build();
         when(usuarioUseCase.guardarUsuario(any(Usuario.class))).thenReturn(usuario);
         mockMvc.perform(post("/api/auth/registrar")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"correo\":\"test@test.com\",\"contraseña\":\"1234\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.correo").value("test@test.com"));
+                .andExpect(jsonPath("$.correo").value("test@test.com"))
+                .andExpect(jsonPath("$.contraseña").doesNotExist());
     }
 
     @Test
