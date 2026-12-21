@@ -71,4 +71,14 @@ class UsuarioControllerTest {
                         .content("{\"correo\":\"test@test.com\",\"contraseña\":\"wrong\"}"))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void registrar_IgnoraElRolEnviado() throws Exception {
+        when(usuarioUseCase.guardarUsuario(any(Usuario.class))).thenAnswer(i -> i.getArgument(0));
+        mockMvc.perform(post("/api/auth/registrar")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"correo\":\"test@test.com\",\"contraseña\":\"1234\",\"rol\":\"ADMIN\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.rol").value("USER"));
+    }
 }

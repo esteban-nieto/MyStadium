@@ -20,7 +20,7 @@ public class UsuarioController {
             Usuario usuario = Usuario.builder()
                     .correo(body.get("correo"))
                     .contraseña(body.get("contraseña"))
-                    .rol(body.getOrDefault("rol", "USER"))
+                    .rol("USER")
                     .build();
             return ResponseEntity.ok(UsuarioRespuesta.desde(usuarioUseCase.guardarUsuario(usuario)));
         }
