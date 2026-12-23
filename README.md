@@ -30,11 +30,11 @@ Java 21, Spring Boot 3.2, Spring Data JPA, PostgreSQL 16, Gradle, Docker Compose
 ## Cómo ejecutarlo
 
 ```bash
-cp .env.example .env    # define DB_PASSWORD
+cp .env.example .env    # define DB_PASSWORD y JWT_SECRET
 docker compose --env-file .env up --build
 ```
 
-Para correr Auth sin Docker, define la variable `DB_PASSWORD` y ejecuta:
+Para correr Auth sin Docker, define las variables `DB_PASSWORD` y `JWT_SECRET` y ejecuta:
 
 ```bash
 ./gradlew :Auth:bootRun

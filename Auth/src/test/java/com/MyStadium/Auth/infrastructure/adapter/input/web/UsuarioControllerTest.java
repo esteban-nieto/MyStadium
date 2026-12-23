@@ -54,22 +54,23 @@ class UsuarioControllerTest {
 
     @Test
     void iniciarSesion_Exito() throws Exception {
-        when(usuarioUseCase.iniciarSesion("test@test.com", "1234")).thenReturn("Login exitoso");
+        when(usuarioUseCase.iniciarSesion("test@test.com", "1234")).thenReturn("token-firmado");
         mockMvc.perform(post("/api/auth/iniciar-sesion")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"correo\":\"test@test.com\",\"contraseña\":\"1234\"}"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Login exitoso"));
+                .andExpect(jsonPath("$.token").value("token-firmado"))
+                .andExpect(jsonPath("$.tipo").value("Bearer"));
     }
 
     @Test
     void iniciarSesion_Falla() throws Exception {
         when(usuarioUseCase.iniciarSesion("test@test.com", "wrong"))
-                .thenThrow(new RuntimeException("Contraseña incorrecta"));
+                .thenThrow(new IllegalArgumentException("Correo o contraseña incorrectos"));
         mockMvc.perform(post("/api/auth/iniciar-sesion")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"correo\":\"test@test.com\",\"contraseña\":\"wrong\"}"))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

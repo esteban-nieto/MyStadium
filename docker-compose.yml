@@ -58,6 +58,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://auth-db:5432/mystadium_auth
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en .env (32+ caracteres)}
     depends_on:
       auth-db:
         condition: service_healthy

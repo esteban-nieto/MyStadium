@@ -4,6 +4,7 @@ import com.MyStadium.Auth.domain.entity.Usuario;
 import com.MyStadium.Auth.domain.usecase.UsuarioUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,7 +26,8 @@ public class UsuarioController {
             return ResponseEntity.ok(UsuarioRespuesta.desde(usuarioUseCase.guardarUsuario(usuario)));
         }
         catch (DataIntegrityViolationException e) { return ResponseEntity.badRequest().body("El usuario ya existe"); }
-        catch (Exception e) { return ResponseEntity.badRequest().body(e.getMessage()); }
+        catch (NullPointerException | IllegalArgumentException e) { return ResponseEntity.badRequest().body(e.getMessage()); }
+        catch (Exception e) { return ResponseEntity.badRequest().body("No se pudo registrar el usuario"); }
     }
 
     @PostMapping("/iniciar-sesion")
@@ -33,7 +35,12 @@ public class UsuarioController {
         try {
             String correo = body.get("correo");
             String contraseña = body.get("contraseña");
-            return ResponseEntity.ok(usuarioUseCase.iniciarSesion(correo, contraseña));
-        } catch (Exception e) { return ResponseEntity.badRequest().body(e.getMessage()); }
+            String token = usuarioUseCase.iniciarSesion(correo, contraseña);
+            return ResponseEntity.ok(java.util.Map.of("token", token, "tipo", "Bearer"));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body("Error interno del servidor");
+        }
     }
 }

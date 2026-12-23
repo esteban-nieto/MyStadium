@@ -3,6 +3,7 @@ package com.MyStadium.Auth.domain.usecase;
 import com.MyStadium.Auth.domain.entity.Usuario;
 import com.MyStadium.Auth.domain.gateway.UsuarioGateway;
 import com.MyStadium.Auth.domain.gateway.EncriptadorGateway;
+import com.MyStadium.Auth.domain.gateway.TokenGateway;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -11,6 +12,7 @@ public class UsuarioUseCase {
     private static final String HASH_SENUELO = "$2a$10$yRotOK.lT7UV9fwl/GX8VuP1.IDJBIzQqUD1hq1ak0Wqj5q6eQbca";
     private final UsuarioGateway usuarioGateway;
     private final EncriptadorGateway encriptadorGateway;
+    private final TokenGateway tokenGateway;
 
     public Usuario guardarUsuario(Usuario usuario) {
         if (usuario.getCorreo() == null || usuario.getContraseña() == null)
@@ -31,12 +33,12 @@ public class UsuarioUseCase {
     }
 
     public String iniciarSesion(String correo, String contraseña) {
-        if (correo == null || contraseña == null) throw new RuntimeException("Email y contraseña son obligatorios");
-        if (!correo.contains("@")) throw new RuntimeException("Correo inválido");
+        if (correo == null || contraseña == null) throw new IllegalArgumentException("Email y contraseña son obligatorios");
+        if (!correo.contains("@")) throw new IllegalArgumentException("Correo inválido");
         Usuario usuario = usuarioGateway.buscarPorCorreo(correo);
         boolean existe = usuario != null && usuario.getId() != null;
         boolean coinciden = encriptadorGateway.coinciden(contraseña, existe ? usuario.getContraseña() : HASH_SENUELO);
-        if (!existe || !coinciden) throw new RuntimeException("Correo o contraseña incorrectos");
-        return "Login exitoso";
+        if (!existe || !coinciden) throw new IllegalArgumentException("Correo o contraseña incorrectos");
+        return tokenGateway.generar(usuario);
     }
 }

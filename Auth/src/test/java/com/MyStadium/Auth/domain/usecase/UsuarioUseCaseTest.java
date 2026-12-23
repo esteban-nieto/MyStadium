@@ -2,6 +2,7 @@ package com.MyStadium.Auth.domain.usecase;
 
 import com.MyStadium.Auth.domain.entity.Usuario;
 import com.MyStadium.Auth.domain.gateway.EncriptadorGateway;
+import com.MyStadium.Auth.domain.gateway.TokenGateway;
 import com.MyStadium.Auth.domain.gateway.UsuarioGateway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -19,6 +20,7 @@ import static org.mockito.Mockito.*;
 public class UsuarioUseCaseTest {
     @Mock private UsuarioGateway usuarioGateway;
     @Mock private EncriptadorGateway encriptadorGateway;
+    @Mock private TokenGateway tokenGateway;
     @InjectMocks private UsuarioUseCase usuarioUseCase;
     private Usuario usuario;
 
@@ -71,7 +73,8 @@ public class UsuarioUseCaseTest {
     @Test void iniciarSesion_Exito() {
         when(usuarioGateway.buscarPorCorreo("test@test.com")).thenReturn(usuario);
         when(encriptadorGateway.coinciden("1234", "1234")).thenReturn(true);
-        assertEquals("Login exitoso", usuarioUseCase.iniciarSesion("test@test.com", "1234"));
+        when(tokenGateway.generar(usuario)).thenReturn("token-firmado");
+        assertEquals("token-firmado", usuarioUseCase.iniciarSesion("test@test.com", "1234"));
     }
 
     @Test void iniciarSesion_FallaPorNulos() {
