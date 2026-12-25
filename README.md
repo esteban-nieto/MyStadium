@@ -3,7 +3,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java%2021-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21">
-  <img src="https://img.shields.io/badge/Spring%20Boot%203.2-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot 3.2">
+  <img src="https://img.shields.io/badge/Spring%20Boot%203.5-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot 3.5">
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/Gradle-02303A?style=flat-square&logo=gradle&logoColor=white" alt="Gradle">
@@ -25,7 +25,7 @@ Plataforma de boletería digital para conciertos y eventos en estadios, construi
 
 ## Tecnologías
 
-Java 21, Spring Boot 3.2, Spring Data JPA, PostgreSQL 16, Gradle, Docker Compose, JUnit.
+Java 21, Spring Boot 3.5, Spring Data JPA, PostgreSQL 16, Gradle, Docker Compose, JUnit.
 
 ## Cómo ejecutarlo
 
@@ -37,13 +37,15 @@ docker compose --env-file .env up --build
 Para correr Auth sin Docker, define las variables `DB_PASSWORD` y `JWT_SECRET` y ejecuta:
 
 ```bash
-./gradlew :Auth:bootRun
+cd Auth
+./gradlew bootRun
 ```
 
 ## Pruebas
 
 ```bash
-./gradlew :Auth:test
+cd Auth
+./gradlew test
 ```
 
 ## Equipo
